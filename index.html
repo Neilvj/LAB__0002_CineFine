@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Filmsida</title>
+
+    <!-- Favicon för sidan -->
+    <link rel="icon" type="image/x-icon" href="./img/favicon.png" />
+
+    <!-- Bootstrap CSS (layout, grid, komponenter) -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+
+    <!-- Font Awesome (ikoner – används bl.a. till scroll-to-top och mobil-sök) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+
+    <!-- Egen CSS för färger, hero, kort, mm. -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- ==========================
+         NAVIGATION BAR / HEADER
+         ==========================
+         Logga vänster, mobil-ikoner (🔍 + ☰) höger, meny + sök inuti collapse.
+    -->
+    <header>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-nav">
+        <!-- Fullbredd-navbar med lite sidopadding på större skärmar -->
+        <div class="container-fluid align-items-center px-lg-5">
+          <!-- Logotyp som länkar till startsidan (vänster) -->
+          <a
+            class="navbar-brand d-flex align-items-center gap-2"
+            href="index.html"
+          >
+            <img
+              src="./img/Final-logo3.png"
+              alt="CineFine Logo"
+              class="brand-logo"
+              width="auto"
+              height="auto"
+            />
+          </a>
+
+          <!-- ===== MOBIL: Sök + Hamburgare (höger) =====
+               d-lg-none = visas bara på mobil/ipad.
+               ms-auto = pushar gruppen helt till höger.
+          -->
+          <div class="d-flex align-items-center ms-auto d-lg-none">
+            <!-- Mobil sök-ikon (🔍) -->
+            <button
+              id="mobileSearchBtn"
+              class="btn btn-outline-light py-1 px-2"
+              type="button"
+              aria-label="Sök"
+            >
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+
+            <!-- Hamburgermenyn för mobil (☰, öppnar/stänger menylänkarna) -->
+            <button
+              class="navbar-toggler ms-1"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#mainNavbar"
+              aria-controls="mainNavbar"
+              aria-expanded="false"
+              aria-label="Växla meny"
+            >
+              <span class="navbar-toggler-icon"></span>
+            </button>
+          </div>
+
+          <!-- ===== DESKTOP / COLLAPSED MENY =====
+               I mobil läge: ligger under logga + ikoner när den öppnas.
+               I desktop läge: visas horisontellt p.g.a. navbar-expand-lg.
+          -->
+          <div class="collapse navbar-collapse" id="mainNavbar">
+            <!-- Menylänkar till sektioner på sidan + Om oss-sida -->
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+              <li class="nav-item">
+                <a class="nav-link active" href="index.html">Hem</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#popular">Populära filmer</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#top">Högst betyg</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#upcoming">Kommande filmer</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#playing">Spelas nu</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="OmOss.html">Om oss</a>
+              </li>
+            </ul>
+
+            <!-- Sökfält – visas ENDAST på desktop (d-none d-lg-block) -->
+            <form
+              id="searchForm"
+              class="navbar-search mx-2 mb-3 mb-lg-0 d-none d-lg-block"
+            >
+              <input
+                id="searchName"
+                class="form-control"
+                type="search"
+                placeholder="Sök Titel, Serier, Genre..."
+                aria-label="Sök"
+              />
+            </form>
+
+            <!-- Högerdel: logga in / registrera (syns både desktop & i collapsen på mobil) -->
+            <div class="navbar-utility d-flex align-items-center gap-2">
+              <button
+                id="LoggaIn"
+                class="btn btn-outline-light"
+                data-bs-toggle="modal"
+                data-bs-target="#loginModal"
+              >
+                Logga in
+              </button>
+              <button id="Registrera" class="btn btn-light">Registrera</button>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- ==========================
+         LOGIN MODAL
+         ==========================
+         Bootstrap-modal som visar ett enkelt inloggningsformulär.
+         Logiken hanteras i index.js (fejk-login + console.log).
+    -->
+    <div
+      class="modal fade"
+      id="loginModal"
+      tabindex="-1"
+      aria-labelledby="loginModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title fw-bold" id="loginModalLabel">Logga in</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Stäng"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <form id="loginForm">
+              <!-- Användarnamnfält -->
+              <div class="mb-3">
+                <label for="username" class="form-label">Användarnamn</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="username"
+                  required
+                />
+              </div>
+              <!-- Lösenordsfält -->
+              <div class="mb-3">
+                <label for="password" class="form-label">Lösenord</label>
+                <input
+                  type="password"
+                  class="form-control"
+                  id="password"
+                  required
+                />
+              </div>
+              <!-- Knappar i modalen -->
+              <button type="submit" class="btn btn-success">Logga in</button>
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-bs-dismiss="modal"
+              >
+                Stäng
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================
+         MOBIL SÖKMODAL
+         ==========================
+         Används i mobil/ipad-läge när man klickar på förstoringsglaset.
+         Återanvänder samma söklogik som desktop-fältet via index.js.
+    -->
+    <div class="modal fade" id="mobileSearchModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Sök film</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Stäng"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <form id="mobileSearchForm">
+              <input
+                type="search"
+                class="form-control"
+                id="mobileSearchInput"
+                placeholder="Sök Titel..."
+                aria-label="Sök (mobil)"
+              />
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================
+         HERO SECTION
+         ==========================
+         Stor bild överst. Bakgrundsbild och text sätts dynamiskt i index.js
+         med hjälp av populära filmer från TMDB.
+    -->
+    <section class="hero"></section>
+
+    <!-- ==========================
+         MAIN CONTENT
+         ========================== -->
+    <main>
+      <!-- ===== SÖKRESULTAT =====
+           Denna sektion visas bara när användaren har gjort en sökning.
+           Fylls med filmkort via JavaScript.
+      -->
+      <h2 id="searchHeading" class="d-none">Sökresultat</h2>
+      <section class="movie-container d-none" id="search"></section>
+      <div id="noResults" class="alert alert-warning d-none mt-3">
+        Inga matchande filmer hittades.
+      </div>
+
+      <!-- ===== POPULÄRA FILMER ===== -->
+      <h2>Populära filmer</h2>
+      <section class="movie-container" id="popular"></section>
+
+      <!-- ===== TOP RATED ===== -->
+      <h2>Filmer med högsta betyg</h2>
+      <section class="movie-container" id="top"></section>
+
+      <!-- ===== KOMMANDE FILMER ===== -->
+      <h2>Kommande filmer</h2>
+      <section class="movie-container" id="upcoming"></section>
+
+      <!-- ===== NU SPELAS ===== -->
+      <h2>Filmer som spelas just nu</h2>
+      <section class="movie-container" id="playing"></section>
+
+      <!-- ==========================
+           USER MOVIES (CRUD - MockAPI)
+           ========================== -->
+      <section id="user-movies-section">
+        <h2>Mina favoritfilmer</h2>
+
+        <!-- Formulär för att lägga till ny favoritfilm -->
+        <form id="userMovieForm" class="user-movie-form">
+          <input
+            type="text"
+            class="mx-2 m-lg-0"
+            id="um-title"
+            placeholder="Titel"
+            required
+          />
+          <input
+            type="number"
+            id="um-rating"
+            class="mx-2 m-lg-0"
+            placeholder="Rating (1-5)"
+            min="1"
+            max="5"
+            required
+          />
+          <button type="submit" class="btn btn-light">Lägg till film</button>
+        </form>
+
+        <!-- Lista där favoritfilmer från MockAPI renderas -->
+        <div id="userMoviesList" class="movie-list"></div>
+      </section>
+    </main>
+
+    <!-- ==========================
+         SCROLL TO TOP BUTTON
+         ========================== -->
+    <button id="scrollToTopBtn" class="btn btn-light">
+      <i class="fa-solid fa-chevron-up"></i>
+      <span class="back-text">Back to top</span>
+    </button>
+
+    <!-- ==========================
+         SCRIPTS
+         ========================== -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+    <script src="index.js"></script>
+  </body>
+</html>
